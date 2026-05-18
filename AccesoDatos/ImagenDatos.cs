@@ -20,7 +20,7 @@ namespace AccesoDatos
                 string consulta = "SELECT Id, IdArticulo, ImagenUrl from IMAGENES WHERE IdArticulo = @IdArticulo;";
                 datos.SetearConsulta(consulta);
                 datos.SetearParametro("@IdArticulo", IdArticulo);
-                datos.ejecutarLectura();
+                datos.EjecutarLectura();
 
                 while (datos.Lector.Read())
                 {
@@ -46,7 +46,7 @@ namespace AccesoDatos
             }
             finally
             {
-                datos.cerrarConexion();
+                datos.CerrarConexion();
             }
         }
 
