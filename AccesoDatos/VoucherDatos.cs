@@ -21,7 +21,7 @@ namespace AccesoDatos
                 datos.SetearConsulta("SELECT CodigoVoucher, IdCliente, FechaCanje, IdArticulo FROM VOUCHERS WHERE CodigoVoucher = @Codigo");
                 datos.SetearParametro("@Codigo", codigoVoucher);
 
-                datos.ejecutarLectura();
+                datos.EjecutarLectura();
 
                 if (datos.Lector.Read())
                 {
@@ -52,7 +52,7 @@ namespace AccesoDatos
             }
             finally
             {
-                datos.cerrarConexion();
+                datos.CerrarConexion();
             }
 
         }

@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="PromoWebASP/PromoWebASP.csproj" />
+  <Project Path="AccesoDatos/AccesoDatos.csproj" Id="4d9b0827-feb8-4610-942d-1f59b5f8609a" />
+  <Project Path="Dominio/Dominio.csproj" Id="2ae64bd1-a9fb-4ccc-be96-7471454c0f02" />
+  <Project Path="Negocio/Negocio.csproj" Id="c2a80859-bd2d-4644-8315-316e0e850533" />
+  <Project Path="PromoWebASP/PromoWebASP.csproj" Id="b91b84da-b8dc-46bc-bf5a-f776289e5427" />
 </Solution>

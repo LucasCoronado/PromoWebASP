@@ -28,7 +28,7 @@ namespace AccesoDatos
             comando = new SqlCommand();
         }
 
-        public void abrirConexion()
+        public void AbrirConexion()
         {
             if (conexion.State != ConnectionState.Open)
             {
@@ -36,7 +36,7 @@ namespace AccesoDatos
             }
         }
 
-        public void cerrarConexion()
+        public void CerrarConexion()
         {
             if (lector != null)
                 lector.Close();
@@ -52,12 +52,12 @@ namespace AccesoDatos
 
         }
 
-        public void ejecutarLectura()
+        public void EjecutarLectura()
         {
             comando.Connection = conexion;
             try
             {
-                abrirConexion();
+                AbrirConexion();
                 lector = comando.ExecuteReader();
             }
             catch (Exception)
@@ -66,12 +66,12 @@ namespace AccesoDatos
             }
         }
 
-        public void ejecutarAccion()
+        public void EjecutarAccion()
         {
             comando.Connection = conexion;
             try
             {
-                abrirConexion();
+                AbrirConexion();
                 comando.ExecuteNonQuery();
             }
             catch (Exception)
@@ -80,7 +80,7 @@ namespace AccesoDatos
             }
             finally
             {
-                cerrarConexion();
+                CerrarConexion();
             }
         }
 
@@ -89,11 +89,11 @@ namespace AccesoDatos
             comando.Parameters.AddWithValue(nombre, valor);
         }
 
-        public object ejecutarScalar()
+        public object EjecutarScalar()
         {
             try
             {
-                abrirConexion();
+                AbrirConexion();
                 return comando.ExecuteScalar();
             }
             catch (Exception ex)
@@ -102,7 +102,7 @@ namespace AccesoDatos
             }
             finally
             {
-                cerrarConexion();
+                CerrarConexion();
             }
         }
 
