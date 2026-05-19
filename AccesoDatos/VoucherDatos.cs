@@ -57,5 +57,36 @@ namespace AccesoDatos
 
         }
 
+        public void ActualizarVoucher(string codigoVoucher, int idCliente, int idArticulo)
+        {
+
+            AccesoDatos datos = new AccesoDatos();
+
+            try
+            {
+
+                string query = "UPDATE Vouchers SET IdCliente = @idCliente, IdArticulo = @idArticulo, FechaCanje = @fechaCanje WHERE CodigoVoucher = @codigoVoucher";
+
+                datos.SetearConsulta(query);
+
+                datos.SetearParametro("@idCliente", idCliente);
+                datos.SetearParametro("@idArticulo", idArticulo);
+                datos.SetearParametro("@fechaCanje", DateTime.Now);
+                datos.SetearParametro("@codigoVoucher", codigoVoucher);
+
+                datos.EjecutarAccion();
+
+            }
+            catch(Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                datos.CerrarConexion();
+            }
+
+        }
+
     }
 }

@@ -32,5 +32,23 @@ namespace Negocio
 
         }
 
+        public void CanjearVoucher(string codigoVoucher, int idCliente, int idArticulo)
+        {
+
+            try
+            {
+                if (string.IsNullOrWhiteSpace(codigoVoucher) || idCliente <= 0 || idArticulo <= 0)
+                {
+                    throw new Exception("Los datos para realizar el canje del voucher están incompletos.");
+                }
+                datos.ActualizarVoucher(codigoVoucher, idCliente, idArticulo);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+        }
+
     }
 }
